@@ -19,7 +19,7 @@
 ## 2. 화면 흐름도 (UI Flow Diagram)
 
 사용자의 진입 경로(일반 진입 vs 공유 링크 진입)에 따른 화면 상태 전환과 데이터 파이프라인의 유기적인 흐름도입니다.
-
+``
 [일반 진입 (/)] 
   -> 빈 3D 우주 생성 
   -> [검색창 입력]
@@ -33,13 +33,13 @@
   -> 백엔드 API 호출 
   -> [기존 성단 즉시 복원] 
   -> 복원된 3D 우주 활성화
-
+```
 ---
 
 ## 3. 컴포넌트 트리 및 레이어 구조 (Architecture)
 
 대시보드 내부에서 2D UI 레이어(HUD)와 3D 렌더링 레이어(WebGL)가 어떻게 계층을 이루고 상호작용하는지 정의합니다.
-
+```
 <App /> (BrowserRouter)
   |
   +-- <MainDashboard /> or <SharedDashboard /> (Page Layer)
@@ -57,7 +57,7 @@
               |-- <ControlPanel /> (MDS 축 슬라이더)
               |-- <StreamingLogViewer /> (SSE 로그 뷰어)
               +-- <ShareModal /> (Short URL 모달)
-
+```
 ---
 
 ## 4. 라우팅 흐름별 예외 처리 (Exception Handling)
