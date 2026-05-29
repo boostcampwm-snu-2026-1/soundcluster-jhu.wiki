@@ -42,7 +42,6 @@
 
 ### 🤖 2. Agent 개발 워크플로우 (My Agent Workflow)
 * [Agent Skill 및 프롬프트 패턴 정의](./Agent-Workflow)
-* [인간 개발자 검증 체크포인트 목록](./Human-Verification-Checklist)
 
 ### 📊 3. Task 관리
 * 모든 개발 태스크는 세부 단위로 쪼개어 [GitHub Issues](https://github.com/boostcampwm-snu-2026/soundcluster-홍길동/issues)로 관리합니다.
