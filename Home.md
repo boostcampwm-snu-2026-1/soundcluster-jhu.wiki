@@ -15,7 +15,7 @@
 
 ---
 
-## 🛠️ 기술 스택 및 아키텍처 (Tech Stack)
+## 🛠️ 기술 스택 및 아키텍처
 
 ### Architecture Diagram
 
@@ -26,7 +26,7 @@
 * **Database & Infra:** `MySQL` / `NanoID`
 * **AI Engine:** `Google Gemini SDK (Structured Outputs / JSON Mode)`
 
-### 기술 선택 이유 (Design Decisions)
+### 기술 선택 이유
 1. **React Three Fiber & Lerp 애니메이션:** WebGL 기반의 고성능 3D 렌더링을 리액트 컴포넌트 단위로 관리하고, 매 프레임 선형 보간(`lerp`) 연산을 통해 별들이 부드럽게 안착하는 인터랙티브 UX를 구현합니다.
 2. **Express SSE (Server-Sent Events) 스트리밍:** LLM의 대량 데이터 분석 병목(3초 이상)을 해결하기 위해, 한 곡의 분석이 끝날 때마다 프런트엔드로 데이터를 실시간 푸시하는 스트리밍 파이프라인을 전담합니다.
 3. **On-Demand Local Caching (MySQL):** 변하지 않는 스포티파이 정보와 LLM 5차원 벡터를 DB에 캐싱하여, 중복되는 외부 API 호출을 막고 빠른 응답을 유도합니다.
