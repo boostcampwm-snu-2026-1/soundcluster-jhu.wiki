@@ -44,7 +44,7 @@
 * [Agent Skill 및 프롬프트 패턴 정의](./Agent-Workflow)
 
 ### 📊 3. Task 관리
-* 모든 개발 태스크는 세부 단위로 쪼개어 [GitHub Issues](https://github.com/boostcampwm-snu-2026/soundcluster-jhu/issues)로 관리합니다.
+* 모든 개발 태스크는 [GitHub Issues](https://github.com/boostcampwm-snu-2026/soundcluster-jhu/issues)로 관리합니다.
 
 ---
 
