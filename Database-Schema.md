@@ -65,6 +65,7 @@ Gemini 분석 연산의 지연 시간(Latency)을 극복하고 매끄러운 UX�
 
 ### 🔄 전체 데이터 흐름도 (Data Flow Diagram)
 
+```text
 [Client]              [Express Server]            [MySQL DB]          [External API]
    |                         |                         |                    |
    |--- 1. 곡 검색 요청 ---->|                         |                    |
@@ -80,6 +81,7 @@ Gemini 분석 연산의 지연 시간(Latency)을 극복하고 매끄러운 UX�
    |                         |--- 8. 원본 데이터 캐싱 ->|                    |
    |                         |                         |                    |
    |<-- 9. SSE 실시간 푸시 --|                         |                    |
+```
 
 ### 🛰️ 파이프라인 단계별 메커니즘
 
