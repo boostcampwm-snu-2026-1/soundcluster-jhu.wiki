@@ -7,13 +7,13 @@
 ## 1. 클라이언트 사이드 라우팅 규칙 (Routing Table)
 
 3D 몰입감을 깨뜨리지 않기 위해 서비스는 기본적으로 단일 페이지 상에서 컨텍스트가 전환되는 구조를 취하지만, **공유 기능(Short URL)**의 정상 작동을 위해 아래와 같이 라우팅을 분기합니다.
-
+```
 | Path | Component | Auth | Description |
 | :--- | :--- | :--- | :--- |
 | `/` | `<MainDashboard />` | Public | 빈 성단 공간이 주어지는 기본 대시보드 화면. |
 | `/:share_id` | `<SharedDashboard />` | Public | NanoID 기반 진입 경로. URL 파라미터의 `share_id`를 파싱하여 특정 유저가 생성한 성단 데이터를 DB에서 조회 후 즉시 3D 공간에 렌더링. |
 | `*` | `<NotFound />` | Public | 잘못된 경로 접근 시 기본 대시보드(`/`)로 리다이렉트 처리. |
-
+```
 ---
 
 ## 2. 화면 흐름도 (UI Flow Diagram)
