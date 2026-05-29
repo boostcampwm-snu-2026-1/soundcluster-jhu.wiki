@@ -15,7 +15,6 @@
 
 데이터베이스는 관계형 데이터의 안정성을 보장하면서도 유연한 데이터 처리를 위해 MySQL을 채택합니다. 유저가 생성한 성단 공간의 식별 및 URL 단축을 위해 고유 키로 NanoID를 활용합니다.
 
-```markdown
 ### 📊 Entity Relationship Diagram
 
 ```text
