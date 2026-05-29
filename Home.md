@@ -21,7 +21,7 @@
 
 
 ### Core Stacks
-* **Frontend:** `React 18` / `TypeScript` / `React Three Fiber (R3F)` / `Three.js`
+* **Frontend:** `React` / `TypeScript` / `React Three Fiber (R3F)` / `Three.js`
 * **Backend:** `Node.js` / `Express` / `Server-Sent Events (SSE)`
 * **Database & Infra:** `MySQL` / `NanoID`
 * **AI Engine:** `Google Gemini SDK (Structured Outputs / JSON Mode)`
