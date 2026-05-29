@@ -33,7 +33,7 @@
 ```
 ### 📋 테이블 세부 명세
 
-#### 1. tracks (음악 메타데이터 및 Gemini 원본 벡터 캐싱)
+#### 1. tracks (음악 메타데이터 및 LLM 분석 벡터 값 캐싱)
 Spotify API로 조회한 기본 메타데이터와 Gemini AI가 분석한 곡 고유의 5차원 감성 수치 중 공간 좌표 매핑에 필수가 되는 3가지 차원의 실수 값(0.0 ~ 1.0)을 저장합니다.
 
 | Field | Type | Null | Key | Default | Extra | Description |
@@ -47,7 +47,7 @@ Spotify API로 조회한 기본 메타데이터와 Gemini AI가 분석한 곡 �
 | **vector_z** | FLOAT | NO | | NULL | | Gemini 감성 축 3 (ex: 대중성 분기) |
 | **tag** | VARCHAR(20) | YES | | NULL | | 대표 감성 키워드 (ex: "몽환적인") |
 
-#### 2. shared_spaces (비로그인 기반 성단 공유 공간)
+#### 2. shared_spaces
 로그인 없이 유저가 커스텀한 성단 상태를 영구 저장하기 위해, NanoID 기반 해시와 MySQL의 JSON 데이터 타입을 활용합니다.
 
 | Field | Type | Null | Key | Default | Extra | Description |
