@@ -41,7 +41,6 @@
 * [화면 흐름도 및 라우팅 초안](./UI-Flow-and-Routing)
 
 ### 🤖 2. Agent 개발 워크플로우 (My Agent Workflow)
-AI를 단순한 코드 작성기가 아닌 시스템 빌드업 파트너로 부려먹기 위한 나만의 개발 체계 문서입니다.
 * [Agent Skill 및 프롬프트 패턴 정의](./Agent-Workflow)
 * [인간 개발자 검증 체크포인트 목록](./Human-Verification-Checklist)
 
