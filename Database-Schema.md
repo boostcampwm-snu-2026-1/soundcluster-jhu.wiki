@@ -7,7 +7,7 @@
 ## 1. 기술 스택 및 선택 이유 (Design Decisions)
 
 * **MySQL:** Spotify 고유 ID를 PK로 잡는 정형화된 메타데이터 구조를 가지며, 공유 성단의 가변적인 곡 ID 목록을 JSON 데이터 타입으로 안전하게 저장할 수 있어 채택합니다.
-* **Google Gemini SDK (Structured Outputs):** 지연시간이 적고 API 비용을 요구하지 않는 gemini-3.5-flash 모델을 채택합니다. 
+* **Google Gemini SDK (Structured Outputs):** 지연시간이 적고 비용을 요구하지 않는 gemini-3.5-flash 모델을 채택합니다. 
 
 ---
 
