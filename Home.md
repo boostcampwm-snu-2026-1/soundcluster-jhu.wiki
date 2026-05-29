@@ -33,7 +33,7 @@
 
 ---
 
-## 🗺️ 1주차 핵심 마일스톤 및 산출물
+## 🗺️ 프로젝트 문서 목록
 
 ### 📝 1. 기획 및 설계 문서
 * [서비스 상세 기획서 (Features & Wireframe)](./Service-Specification)
