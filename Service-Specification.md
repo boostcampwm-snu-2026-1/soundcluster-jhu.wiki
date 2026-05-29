@@ -44,4 +44,6 @@
 
 ### [3D 대시보드 레이아웃 초안]
 
-<img width="1695" height="1083" alt="image" src="https://github.com/user-attachments/assets/3248c140-431d-484e-a71e-1e135e833e6b" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3248c140-431d-484e-a71e-1e135e833e6b" width="100%" height="auto" alt="SoundCluster 3D Prototype">
+</p>
