@@ -49,6 +49,6 @@
 ---
 
 ## 📋 주차별 회고록 (Retrospective)
-* [1주차 회고: 기획과 아키텍처, 그리고 기술 검증(PoC)](./Retrospective-Week-1)
+* [1주차 회고: 제로 베이스에서 뼈대 세우기](./Retrospective-Week-1)
 * *2주차 회고: 미정*
 * *3주차 회고: 미정*
