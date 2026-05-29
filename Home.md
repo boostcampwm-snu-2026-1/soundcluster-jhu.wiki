@@ -24,7 +24,7 @@
 * **Frontend:** `React 18` / `TypeScript` / `React Three Fiber (R3F)` / `Three.js`
 * **Backend:** `Node.js` / `Express` / `Server-Sent Events (SSE)`
 * **Database & Infra:** `MySQL` / `NanoID`
-* **AI Engine:** `OpenAI API (JSON Mode)`
+* **AI Engine:** `Google Gemini SDK (Structured Outputs / JSON Mode)`
 
 ### 기술 선택 이유 (Design Decisions)
 1. **React Three Fiber & Lerp 애니메이션:** WebGL 기반의 고성능 3D 렌더링을 리액트 컴포넌트 단위로 관리하고, 매 프레임 선형 보간(`lerp`) 연산을 통해 별들이 부드럽게 안착하는 인터랙티브 UX를 구현합니다.
