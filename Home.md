@@ -23,7 +23,7 @@
 ### Core Stacks
 * **Frontend:** `React` / `TypeScript` / `React Three Fiber (R3F)` / `Three.js`
 * **Backend:** `Node.js` / `Express` / `Server-Sent Events (SSE)`
-* **Database & Infra:** `MySQL` / `NanoID`
+* **Database & Infra:** `MySQL`
 * **AI Engine:** `Google Gemini SDK (Structured Outputs / JSON Mode)`
 
 ### 기술 선택 이유
