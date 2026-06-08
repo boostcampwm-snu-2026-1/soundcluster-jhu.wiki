@@ -30,7 +30,6 @@ The current implementation searches track metadata through iTunes, fetches lyric
 ## Wiki Pages
 
 - [Service Specification](./Service-Specification)
-- [Product Plan](./Product-Plan)
 - [Data Pipeline](./Data-Pipeline)
 - [Routing](./Routing)
 - [Skills](./Skills)
