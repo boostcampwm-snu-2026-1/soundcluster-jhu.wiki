@@ -1,37 +1,5 @@
 # UI Flow And Routing
 
-## Data Flow
-
-```text
-[Client]                         [Express Server]                 [MySQL DB]                  [External API]
-   |                                      |                              |                              |
-   |--- 1. Search request -------------->|                              |                              |
-   |    GET /api/itunes/search           |                              |                              |
-   |                                      |--- 2. iTunes search ---------------------------------------------->|
-   |                                      |                              |                         iTunes Search API
-   |                                      |<-- 3. Track metadata ---------------------------------------------|
-   |<-- 4. Search results ---------------|                              |                              |
-   |                                      |                              |                              |
-   |--- 5. Lyrics request -------------->|                              |                              |
-   |    GET /api/lyrics/search           |                              |                              |
-   |                                      |--- 6. Lyrics lookup ---------------------------------------------->|
-   |                                      |                              |                         LRCLIB API
-   |                                      |<-- 7. Lyrics or no match ------------------------------------------|
-   |<-- 8. Lyrics response --------------|                              |                              |
-   |                                      |                              |                              |
-   |--- 9. Analysis SSE connect -------->|                              |                              |
-   |    GET /api/analyze/stream           |                              |                              |
-   |                                      |--- 10. Cache lookup ----------->|                              |
-   |                                      |<-- 11. Cache hit or miss ------|                              |
-   |                                      |                              |                              |
-   |                                      |--- 12. [Cache miss] Gemini request ------------------------------->|
-   |                                      |                              |                         Gemini API
-   |                                      |<-- 13. 5D JSON response -------------------------------------------|
-   |                                      |--- 14. Cache result ---------->|                              |
-   |<-- 15. SSE events -------------------|                              |                              |
-   |    fetching, analyzing, done         |                              |                              |
-```
-
 ## Frontend UI Regions
 
 ```text
