@@ -31,7 +31,6 @@ The current implementation searches track metadata through iTunes, fetches lyric
 
 - [Service Specification](./Service-Specification)
 - [Data Pipeline](./Data-Pipeline)
-- [Routing](./Routing)
 - [Skills](./Skills)
 - [UI Flow and Routing](./UI-Flow-and-Routing)
 - [Database Schema](./Database-Schema)
