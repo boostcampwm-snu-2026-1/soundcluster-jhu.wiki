@@ -1,5 +1,8 @@
 # Service Specification
 
+## Example
+<img width="2873" height="1554" alt="스크린샷 2026-06-08 221626" src="https://github.com/user-attachments/assets/36efb241-60e5-4935-8b04-7173912c26f4" />
+
 ## Purpose
 
 SoundCluster lets a user search for songs, analyze their emotional characteristics, and compare tracks in a 3D space.
@@ -92,11 +95,3 @@ Rules:
 - Identical snapshot hashes reuse the existing share id.
 - Shared URLs use `?share=<id>`.
 
-## Out Of Scope
-
-- Spotify API.
-- User-authenticated accounts.
-- Playlist import.
-- User-editable emotion values.
-- Server-side 3D coordinate persistence.
-- Music playback.
