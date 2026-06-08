@@ -1,7 +1,9 @@
 # Service Specification
 
 ## Example
-<img width="2873" height="1554" alt="스크린샷 2026-06-08 221626" src="https://github.com/user-attachments/assets/36efb241-60e5-4935-8b04-7173912c26f4" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/36efb241-60e5-4935-8b04-7173912c26f4" width="900">
+</p>
 
 ## Purpose
 
