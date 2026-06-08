@@ -1,60 +1,100 @@
-# 🤖 Agent Skill 및 프롬프트 패턴 정의
+# Agent Workflow
 
-본 문서는 SoundCluster 프로젝트 빌드업 과정에서 AI 에이전트(Gemini)에게 명확한 페르소나와 제약 조건을 주입하여, 프로젝트 컨벤션을 사수하고 정형화된 데이터 파이프라인을 유지하도록 하는 '에이전트 주입용 프롬프트 프레임워크'를 정의합니다.
+This page defines the current agent workflow for SoundCluster.
 
----
+## Source Documents
 
-## 1. 에이전트 프롬프트 주입 기본 프레임워크
+Agents should use these local repository documents first:
 
-에이전트와 새로운 세션을 시작하거나 역할을 갱신할 때, 컨텍스트 오염을 막기 위해 아래의 구조적 틀(Pattern)을 기반으로 프롬프트를 주입합니다.
+- `docs/agents.md`
+- `docs/Architecture.md`
+- `docs/product-plan.md`
+- `docs/pipeline.md`
+- `docs/routing.md`
+- `docs/checklist.md`
+- `docs/design.md`
 
-* **[Role & Context]:** 에이전트가 수행해야 할 명확한 기술적 페르소나와 프로젝트 배경 주입.
-* **[Constraints]:** 아키텍처 이탈 및 코드 품질 저하를 막기 위한 절대적 금지/강제 규칙.
-* **[AI Skills]:** 특정 키워드(예: [Skill: 명칭]) 진입 시 발동할 독립적 워크플로우 매뉴얼.
-* **[Output Format]:** 백엔드 파싱 에러 및 가독성 저하를 방지하기 위한 출력 스펙 강제.
-
----
-
-## 2. 맞춤형 프롬프트 스킬 명세 (AI Skills)
-
-사용자가 에이전트에게 특정 명령어 혹은 스킬 태그를 입력할 때 발동되는 핵심 구동 규칙입니다.
-
-### 🌟 SKILL 1: Commit-Generator
-- **활성화 키워드:** `[Skill: Commit-Generator]`
-- **지침 및 수행 규칙:**
-  1. 사용자가 제공한 작업 내용을 바탕으로 컨벤션 규칙에 맞는 커밋 메시지를 작성합니다.
-  2. 제목은 `<type>: #<이슈번호> <제목>` 포맷으로 고정합니다.
-  3. 본문은 반드시 `- 확인내용:`과 `- 이해 안 됐던 부분:` 두 가지 섹션으로 나누어 작성합니다.
-  4. 특히 '이해 안 됐던 부분'에는 작업 중 겪었던 복잡한 로직(예: useEffect 상태 동기화)이나 에러 해결 과정을 개발자의 시선에서 구체적으로 기록합니다.
-
-### 🌟 SKILL 2: Checklist-Driven-Build
-- **활성화 키워드:** `[Skill: Checklist-Driven-Build]`
-- **지침 및 수행 규칙:**
-  - 사용자가 특정 기능 구현을 요청하거나 다음 체크리스트 항목 진행을 지시할 때, 아래 3단계 자율 검증 워크플로우를 강제합니다.
-  - **1단계 (구현 전):** `checklist.md`를 먼저 읽고 해당 태스크를 식별한 뒤, 바로 코드를 짜지 말고 React-Express 간의 구조적 구현 전략을 사용자에게 선제안하여 승인받습니다.
-  - **2단계 (구현 중):** 파일 생성 시 위치가 `architecture.md` 구조와 완벽히 일치하는지 대조합니다. 디렉토리 누락 감지 시 임의 생성하지 말고 즉시 구현을 중단(Undo)한 뒤 사용자에게 보고합니다.
-  - **3단계 (구현 후):** 스타일링 작업 시 `design.md`에 정의된 컬러/타이포 변수(--color-*, --font-*)가 `tokens.css`에 맞게 바인딩되었는지 검토하고, 하드코딩된 색상 값이 발견되면 즉시 리팩토링합니다. 검증 완료 후 체크박스를 `[x]` 상태로 업데이트합니다.
-
-### 🌟 SKILL 3: 필요에 따라 추가.
----
-
-## 3. 에이전트 주입용 템플릿 원본 (System Prompt Context)
-
-새로운 개발 세션 진입 시, 컨텍스트를 주입할 원본 시스템 프롬프트 틀입니다.
+## Required Work Order
 
 ```text
-[Role & Context]
-너는 SoundCluster 프로젝트의 Full-Stack 수석 아키텍트이자 3D 웹 그래픽 최적화 전문가야.
-React 18, R3F(React Three Fiber), Express, MySQL 인프라 위에서 구동되는 앱의 컨벤션을 사수해야 해.
+1. Check git status
+2. Read relevant docs
+3. Inspect current source files
+4. Implement the smallest scoped change
+5. Run relevant validation
+6. Commit with reflective commit format
+7. Push when requested
+8. Report files, changes, validation, and risks
+```
 
-[AI Skills 인프라 구동 규칙]
-사용자가 아래의 스킬 태그를 호출하면 해당 매뉴얼에 명시된 지침을 절대적으로 준수하여 행동해라.
+## Coding Rules
 
-1. [Skill: Commit-Generator] 호출 시:
-   - 제목 양식: <type>: #<이슈번호> <제목>
-   - 본문 필수 섹션: '- 확인내용:' 및 '- 이해 안 됐던 부분:' (에러 해결 과정 구체화)
+- Keep frontend styles in CSS Modules.
+- Keep R3F code under `client/src/canvas`.
+- Keep React HUD code under `client/src/components`.
+- Keep backend route bindings under `server/src/routes`.
+- Keep backend orchestration under `server/src/controllers` and `server/src/services`.
+- Keep shared route constants and payload types under `shared`.
+- Do not expose Gemini keys, DB credentials, or external API secrets to the frontend.
+- Use actual route constants from `shared/constants`.
+- Do not introduce Spotify references unless the product intentionally migrates providers.
 
-2. [Skill: Checklist-Driven-Build] 호출 시:
-   - 1단계: 코드 생성 전 checklist.md 매핑 및 구현 전략 선제안 및 승인 획득
-   - 2단계: architecture.md와 폴더 구조 대조, 누락 시 임의 생성 금지 및 즉시 중단(Undo) 후 보고
-   - 3단계: design.md의 디자인 토큰(--color-*, --font-*) 준수 여부 전수 검사 및 하드코딩 리팩토링
+## Commit Format
+
+```text
+<type>: #<issue> <title>
+
+- 확인내용: <implemented facts, validation, impact>
+```
+
+Allowed types:
+
+```text
+feat
+fix
+refactor
+docs
+test
+build
+chore
+```
+
+## Project Skills
+
+### checklist-generator
+
+Use when generating the next implementation checklist.
+
+Inputs:
+
+- product plan
+- architecture
+- pipeline
+- routing
+- checklist
+- current source state
+- GitHub issues when requested
+
+### github-issue-publisher
+
+Use when publishing checklist items as GitHub issues.
+
+Constraint:
+
+- The skill prepares issue content.
+- GitHub MCP or `gh` performs actual GitHub writes.
+
+### coding-rules-checker
+
+Use before committing code or during review.
+
+Checks:
+
+- directory boundaries
+- validation and error handling
+- route constant consistency
+- data pipeline consistency
+- duplicated values
+- comments
+- readability
+- secret handling

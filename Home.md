@@ -1,54 +1,61 @@
-# SoundCluster (사운드클러스터)
+# SoundCluster
 
-> **"내 취향의 음악을 3차원 우주 공간에서 탐색하다."**
-> 스포티파이 기반 메타데이터와 LLM 감성 분석을 결합한 실시간 인터랙티브 3D 음악 지도 서비스
+SoundCluster is a music emotion-space application.
 
----
+The current implementation searches track metadata through iTunes, fetches lyrics through LRCLIB when available, analyzes songs with Gemini, caches analysis results in MySQL, and renders the resulting five-dimensional emotion vector in a React Three Fiber 3D scene.
 
-## 🚀 프로젝트 개요
-`SoundCluster`는 텍스트 차트의 한계를 넘어, 음악 간의 거리를 3차원(Cluster) 형태로 시각화하는 프로젝트입니다. 사용자는 자신이 선택한 축(Dimension)에 따라 실시간으로 재정렬되는 우주 공간을 탐색하고, 나만의 성단을 만들어 링크 하나로 전 세계와 공유할 수 있습니다.
+## Current Stack
 
-* **교육 과정:** AI를 활용한 실무 front-end 개발
-* **개발 기간:** 2026.05 ~ 2026.06 (3주)
-* **개발자:** 정현우 ([@jhu-01](https://github.com/jhu-01))
-* **저장소:** `boostcampwm-snu-2026/soundcluster-jhu`
+- Frontend: React, TypeScript, Vite, React Three Fiber, Three.js, CSS Modules
+- Backend: Express, TypeScript, Server-Sent Events
+- Database: MySQL
+- LLM: Gemini through `@google/genai`
+- External APIs: iTunes Search API, LRCLIB API
+- Share URL: `nanoid` id backed by MySQL snapshot storage
 
----
+## Implemented Features
 
-## 🛠️ 기술 스택 및 아키텍처
+- iTunes metadata search.
+- LRCLIB lyrics lookup with fallback.
+- Gemini 5D emotion analysis.
+- MySQL analysis cache.
+- SSE analysis progress stream.
+- 3D emotion-space rendering.
+- Emotion axis on/off controls.
+- Hover and selected track metadata popups.
+- Nearest and farthest relation highlighting.
+- Share snapshot save/load.
+- Response debug panel for local validation.
 
-### Architecture Diagram
+## Wiki Pages
 
+- [Service Specification](./Service-Specification)
+- [Product Plan](./Product-Plan)
+- [Data Pipeline](./Data-Pipeline)
+- [Routing](./Routing)
+- [Skills](./Skills)
+- [UI Flow and Routing](./UI-Flow-and-Routing)
+- [Database Schema](./Database-Schema)
+- [Agent Workflow](./Agent-Workflow)
+- [Retrospective Week 1](./Retrospective-Week-1)
 
-### Core Stacks
-* **Frontend:** `React` / `TypeScript` / `React Three Fiber (R3F)` / `Three.js`
-* **Backend:** `Node.js` / `Express` / `Server-Sent Events (SSE)`
-* **Database & Infra:** `MySQL`
-* **AI Engine:** `Google Gemini SDK (Structured Outputs / JSON Mode)`
+## Local Docs
 
-### 기술 선택 이유
-1. **React Three Fiber & Lerp 애니메이션:** WebGL 기반의 고성능 3D 렌더링을 리액트 컴포넌트 단위로 관리하고, 매 프레임 선형 보간(`lerp`) 연산을 통해 별들이 부드럽게 안착하는 인터랙티브 UX를 구현합니다.
-2. **Express SSE (Server-Sent Events) 스트리밍:** LLM의 대량 데이터 분석 병목을 해결하기 위해, 한 곡의 분석이 끝날 때마다 데이터를 실시간 푸시하는 스트리밍 파이프라인을 전담합니다.
-3. **On-Demand Local Caching (MySQL):** iTunes 정보를 DB에 캐싱하여, 중복되는 외부 API 호출을 막고 빠른 응답을 유도합니다.
+Repository documents:
 
----
+- `docs/Architecture.md`
+- `docs/product-plan.md`
+- `docs/pipeline.md`
+- `docs/routing.md`
+- `docs/design.md`
+- `docs/checklist.md`
+- `docs/agents.md`
 
-## 🗺️ 프로젝트 문서 목록
+## Validation Commands
 
-### 📝 1. 기획 및 설계 문서
-* [서비스 상세 기획서 (Features & Wireframe)](./Service-Specification)
-* [데이터베이스 스키마 및 파이프라인 설계](./Database-Schema)
-* [화면 흐름도 및 라우팅 초안](./UI-Flow-and-Routing)
-
-### 🤖 2. Agent 개발 워크플로우 (My Agent Workflow)
-* [Agent Skill 및 프롬프트 패턴 정의](./Agent-Workflow)
-
-### 📊 3. Task 관리
-* [GitHub Issues](https://github.com/boostcampwm-snu-2026-1/soundcluster-jhu/issues)
-
----
-
-## 📋 주차별 회고록 (Retrospective)
-* [1주차 회고: 제로 베이스에서 뼈대 세우기](./Retrospective-Week-1)
-* *2주차 회고: 미정*
-* *3주차 회고: 미정*
+```powershell
+corepack pnpm run test
+corepack pnpm run lint
+corepack pnpm run server:build
+corepack pnpm run build
+```
