@@ -36,6 +36,7 @@ The current implementation searches track metadata through iTunes, fetches lyric
 - [Database Schema](./Database-Schema)
 - [Agent Workflow](./Agent-Workflow)
 - [Retrospective Week 1](./Retrospective-Week-1)
+- [Retrospective Week 2](./Retrospective-Week-2)
 
 ## Local Docs
 
