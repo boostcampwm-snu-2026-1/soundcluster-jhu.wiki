@@ -70,7 +70,7 @@ Rules:
 - Frontend adds a temporary track with default emotion values.
 - Frontend calls `/api/lyrics/search`.
 - Frontend starts `/api/analyze/stream`.
-- Backend checks MySQL cache.
+- Backend checks MongoDB analysis cache.
 - Cache miss calls Gemini.
 - Final analysis result replaces the temporary emotion values.
 
@@ -79,7 +79,7 @@ Rules:
 - R3F renders the central scene.
 - Track nodes are small glowing points.
 - Background stars are rendered in the R3F scene.
-- The scene keeps sparse XYZ axis lines.
+- The scene keeps thin dotted 3D axis reference lines.
 - No XY grid or axis text labels are shown.
 
 ### Relation View
@@ -93,7 +93,7 @@ Rules:
 ### Share
 
 - Frontend sends snapshot data to `/api/share-snapshots`.
-- Backend validates and stores snapshot JSON in MySQL.
+- Backend validates and stores snapshot JSON in MongoDB Atlas.
 - Identical snapshot hashes reuse the existing share id.
 - Shared URLs use `?share=<id>`.
 

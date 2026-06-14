@@ -2,30 +2,31 @@
 
 SoundCluster is a music emotion-space application.
 
-The current implementation searches track metadata through iTunes, fetches lyrics through LRCLIB when available, analyzes songs with Gemini, caches analysis results in MySQL, and renders the resulting five-dimensional emotion vector in a React Three Fiber 3D scene.
+The current implementation searches track metadata through iTunes, fetches lyrics through LRCLIB when available, analyzes songs with Gemini, caches reusable results in MongoDB Atlas, and renders the resulting five-dimensional emotion vector in a React Three Fiber 3D scene.
 
 ## Current Stack
 
 - Frontend: React, TypeScript, Vite, React Three Fiber, Three.js, CSS Modules
 - Backend: Express, TypeScript, Server-Sent Events
-- Database: MySQL
+- Database: MongoDB Atlas
 - LLM: Gemini through `@google/genai`
 - External APIs: iTunes Search API, LRCLIB API
-- Share URL: `nanoid` id backed by MySQL snapshot storage
+- Share URL: `nanoid` id backed by MongoDB snapshot storage
+- Deployment: Vercel frontend, Render backend, MongoDB Atlas database
 
 ## Implemented Features
 
 - iTunes metadata search.
 - LRCLIB lyrics lookup with fallback.
 - Gemini 5D emotion analysis.
-- MySQL analysis cache.
+- MongoDB analysis cache.
 - SSE analysis progress stream.
 - 3D emotion-space rendering.
 - Emotion axis on/off controls.
 - Hover and selected track metadata popups.
 - Nearest and farthest relation highlighting.
 - Share snapshot save/load.
-- Response debug panel for local validation.
+- Duplicate share id reuse through snapshot hashing.
 
 ## Wiki Pages
 

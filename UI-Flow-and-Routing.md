@@ -5,13 +5,11 @@
 ```text
 Top left:      SoundCluster brand
 Top center:    Search input and Search button
-Top right:     Reset button
+Top right:     Share button and Reset button
 Left panel:    Search Results
 Center:        R3F 3D emotion space
 Right panel:   Emotions axis toggles
 Bottom center: Selected track HUD
-Bottom left:   Response debug panel
-Bottom right:  Share button
 ```
 
 ## Frontend URL Behavior
